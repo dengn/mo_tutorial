@@ -19,6 +19,17 @@ These labs use standalone MatrixOne v4.2.9 (`6c05e42`, Linux x86_64). They run i
 | Keep the original database, add analytics or consolidate? | [Cost of three designs](cost.md) | Cost worksheet and node-hour example |
 | How does losing a server differ from losing a site? | [Availability and recovery](recovery.md) | Failure scenarios and acceptance steps for deployment-specific drills |
 
+## Files, historical versions and time series
+
+| Decision | Comparison | Evidence available |
+| --- | --- | --- |
+| Can I load one CSV twice? | [Snowflake COPY and MatrixOne Stage](stage-copy.md) | Tested repeated loads and replacement in MatrixOne. Snowflake uses product documentation. |
+| How do older Parquet files handle a new field? | [DuckDB and MatrixOne schema alignment](parquet-schema.md) | Tested column order, missing fields and null filling |
+| Why can a file scan overcount after cancellation? | [Iceberg, Delta Lake and Parquet](lake-snapshots.md) | Real local table deletes and historical reads, exported files read by DuckDB and MatrixOne |
+| Can reviewers try corrections while leaving a cancellation in effect? | [Snowflake Time Travel and MatrixOne snapshots](time-travel.md) | Tested historical queries and cloning in MatrixOne. Snowflake uses product documentation. |
+| Which calibration applies at sampling time? | [Time-series joins in MatrixOne, DuckDB and PostgreSQL](asof.md) | Three engines, two cutoffs and seven readings per run |
+| Are constant fixture aggregates correct? | [Filtered UNION ALL release check](union-check.md) | v4.2.9 discrepancy, alternative formulation and two independent controls |
+
 ## Adapt the labs
 
 1. Keep the current writer during evaluation. Record drivers, isolation, topology, indexes, volume and recovery targets. If an application requires repeatable reads, start with the two-session MySQL test.

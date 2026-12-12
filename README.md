@@ -6,6 +6,8 @@
 
 从一条只读 SQL 开始，核对迟到更正、重复投递和撤单。另有 MySQL 迁移、ClickHouse 汇总、pgvector 过滤检索、Dolt 数据分支、TiDB 混合负载及成本和恢复评估。各篇标注实测范围或待验证内容，独立于下方交互演示。
 
+从同一批订单继续验证 [Stage 重试](comparisons/zh/stage-copy.md)、[Parquet 加列](comparisons/zh/parquet-schema.md)、[Iceberg 与 Delta Lake 快照](comparisons/zh/lake-snapshots.md)和[历史克隆](comparisons/zh/time-travel.md)。另有[三库时序关联](comparisons/zh/asof.md)及 [UNION ALL 正确性检查](comparisons/zh/union-check.md)。
+
 ## v4.2.4 交互文档（推荐入口）
 
 新文档位于 [`demo/`](demo/README.md)：九项功能各按“功能介绍 → 机制与本机证据 → SQL 解释 → 场景执行与解释”展开。每项能力都有读取真实数据库结果的数据探查器，正文逐层解释图、查询和使用边界；每个功能页都可从零准备数据、执行独立案例、验收并单独重置，无需先跑其他章节。重点展示百万行大表 Clone 与 CI、向量索引的查询和健康维护、自然语言/布尔/JSON 全文检索；还包括 Stage、外表、ETL、HTAP、快照恢复与 PITR、Publish/Subscribe、Iceberg 和 CDC。13 步业务场景用于串联这些功能。

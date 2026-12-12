@@ -1,0 +1,6 @@
+duckdb==1.4.4
+numpy==2.3.4
+pyarrow==22.0.0
+pyiceberg[sql-sqlite]==0.11.1
+deltalake==1.2.1
+PyMySQL==1.2.4

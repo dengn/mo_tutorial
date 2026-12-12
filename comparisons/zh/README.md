@@ -19,6 +19,17 @@
 | 保留原库、增加分析库还是合并负载？ | [三种方案的成本核算](cost.md) | 成本清单和节点时数算例 |
 | 一台服务器故障和整个站点失联分别有多大影响？ | [高可用与恢复](recovery.md) | 故障范围和验收步骤，需在目标部署演练 |
 
+## 文件、历史版本和时序数据
+
+| 要做的决策 | 对照实验 | 目前的证据 |
+| --- | --- | --- |
+| 同一份 CSV 能否重复加载？ | [Snowflake COPY 与 MatrixOne Stage](stage-copy.md) | MatrixOne 两次加载和两次完整发布实测。Snowflake 依据官方文档 |
+| Parquet 批次新增字段，旧文件怎么读？ | [DuckDB 与 MatrixOne 字段对齐](parquet-schema.md) | 列顺序变化、缺列报错和补 NULL 实测 |
+| 撤单后为什么直接读文件还会多算？ | [Iceberg、Delta Lake 与 Parquet](lake-snapshots.md) | 真实本地湖表删除与历史读取，DuckDB 和 MatrixOne 读取结果文件 |
+| 如何试算更正并保留线上撤单？ | [Snowflake Time Travel 与 MatrixOne 快照](time-travel.md) | MatrixOne 查询和克隆实测。Snowflake 依据官方文档 |
+| 设备采样时应该应用哪次校准？ | [MatrixOne、DuckDB 和 PostgreSQL 时序关联](asof.md) | 三端、两个截止时间、每组七条结果 |
+| 小型常量样本的聚合结果是否正确？ | [过滤 UNION ALL 的版本检查](union-check.md) | v4.2.9 错误结果、独立改写和两端对照 |
+
 ## 从例子走到自己的系统
 
 1. 先保留现有写入端，记录驱动、隔离模式、拓扑、索引、数据规模和恢复目标。若应用需要事务内重复读取，先跑 MySQL 双会话实验。

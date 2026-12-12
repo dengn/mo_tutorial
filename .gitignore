@@ -5,3 +5,6 @@ created_issues.md
 file_issues.sh
 retest_40.sql
 .DS_Store
+
+# Local environment for the comparison labs
+.venv-lake/
